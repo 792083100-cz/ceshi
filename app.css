@@ -70,7 +70,7 @@
 .window-lines:before,.window-lines:after{background:rgba(52,112,65,.33)}
 .plant{color:#4b8957;filter:none}.plant .line-icon{width:46px;height:46px;stroke-width:1.35}
 .summary-card,.panel,.inventory-card{border-color:#e8eee6;box-shadow:0 8px 24px rgba(35,63,43,.045)}
-.summary-card.primary-stat{background:linear-gradient(145deg,#e6f5e5,#f4fbef)}
+.summary-card.primary-stat{background:#d8ebd7;border-color:#c5ddc5;box-shadow:0 8px 22px rgba(48,100,57,.08)}
 .stat-icon{color:#578a5f}
 .stat-value{color:#244632}
 .panel-icon,.item-thumb{background:#eff6eb;color:#4e8056}
@@ -115,3 +115,109 @@
 }
 
 .text-icon{display:inline-block;width:13px;height:13px;vertical-align:-3px;stroke-width:1.8}
+
+/* Keep the welcome surface calm and flat. Functional icons remain line drawn. */
+.welcome-banner{background:#e3f2e3!important;background-image:none!important;color:#193b29;border-color:#d9e9d8;box-shadow:none}
+.welcome-banner:before,.welcome-banner:after,.banner-art,.invite-card:after,.house-note:after{display:none!important}
+.summary-card.primary-stat{background:#d8ebd7;border-color:#c5ddc5;box-shadow:0 8px 22px rgba(48,100,57,.08)}
+.chore-today{background:#edf5e9}
+
+@container app (max-width:680px){.topbar{display:none}}
+
+/* Clearer type scale and quieter supporting copy on the iPhone canvas. */
+.eyebrow{display:none}
+.page-heading{margin-bottom:18px}
+.page-heading h1{font-size:24px;line-height:1.3;letter-spacing:-.45px;color:#1d2b23}
+.page-heading p{font-size:13px;line-height:1.5;color:#5d7061;font-weight:500;margin-top:5px}
+.welcome-banner{min-height:132px;padding:20px 19px;border-radius:17px}
+.welcome-copy{max-width:100%}
+.welcome-copy h2{font-size:21px;line-height:1.42;letter-spacing:-.35px;margin:0 0 8px;color:#1d3a27}
+.welcome-copy p{font-size:13px;line-height:1.5;color:#536f59;max-width:none}
+.summary-card{min-height:108px;padding:14px;border-radius:15px}
+.stat-top{font-size:11px;color:#536357;font-weight:600}
+.stat-icon{color:#3c7950}
+.stat-value{font-size:24px;line-height:1.2;letter-spacing:-.6px;margin:11px 0 5px;color:#1d3c29}
+.stat-value small{font-size:11px;font-weight:600}
+.stat-note{font-size:10.5px;line-height:1.35;color:#566f5b}
+.stat-note em{color:#397148}
+.panel{padding:16px;border-radius:16px}
+.panel-head{margin-bottom:13px}
+.panel-head h3{font-size:15px;letter-spacing:-.15px;color:#1e3024}
+.panel-head p{display:none}
+.text-link{font-size:11px;font-weight:600;color:#3c7148}
+.balance-row{padding:11px 12px}
+.balance-copy b{font-size:12px;color:#24372b}
+.balance-copy small{font-size:10.5px;color:#607263}
+.balance-amount{font-size:11px;color:#426f4b}
+.chore-details b{font-size:11px}
+.chore-details small{font-size:10px;color:#5f7163}
+.progress-copy{font-size:10px;color:#5a6d5e}
+.progress-copy b{color:#3d7247}
+.item-main b{font-size:11px;color:#26372b}
+.item-main small{font-size:9.5px;line-height:1.35;color:#5e7062}
+.stock-label{font-size:9px;font-weight:600}
+.rule-line span:nth-child(2){font-size:10.5px;color:#2f3c31}
+.rule-line small{font-size:9px;color:#65766a}
+.expense-box small,.expense-total small{font-size:10.5px;color:#5e7062}
+.expense-total small{color:#dfebdc}
+.expense-box strong{font-size:21px;color:#244631}
+.expense-box em{font-size:9.5px;color:#617367}
+.table-head h3{font-size:14px}
+.table-head small{display:none}
+.expense-table th{font-size:9px;color:#617267}
+.expense-table td{font-size:10px;color:#45574a}
+.expense-name{font-size:10.5px}
+.payer-cell{font-size:9.5px}
+.status{font-size:9px}
+.tip-card h4{font-size:14px;line-height:1.5}
+.tip-card p,.rotation-card p,.house-note p{color:#5e7061}
+.task-copy b{font-size:11px;color:#25372a}
+.task-copy small{font-size:9.5px;color:#5f7063}
+.assigned{font-size:9px;color:#536457}
+.schedule-step{font-size:10px;color:#56685a}
+.schedule-step b{color:#314d36}
+.inventory-card{padding:12px;border-radius:14px}
+.inventory-card h4{font-size:11px;color:#23352a}
+.inventory-card p{font-size:9.5px;color:#627266}
+.inventory-card-foot small{font-size:9px;color:#5d7063}
+.alert-copy b{font-size:11px;color:#503e2f}
+.alert-copy small{font-size:9.5px;color:#6e5f50}
+.agreement-copy b{font-size:11px;color:#27372a}
+.agreement-copy p{font-size:10px;line-height:1.5;color:#5f7063}
+.agreement-meta{font-size:9px;color:#5f7063}
+.house-note h3{font-size:17px;color:#1f3825}
+.rules-updated{font-size:9px;color:#5e7061}
+.field label{font-size:11px;color:#4c5f50}
+@container app (max-width:680px){
+  .page-content{padding-top:22px}
+  .page-heading{margin-bottom:16px}
+  .page-heading h1{font-size:23px}
+  .page-heading p{font-size:12px}
+  .welcome-banner{min-height:122px;padding:19px 17px;margin-bottom:12px}
+  .welcome-copy h2{font-size:19px}
+  .welcome-copy p{font-size:12px}
+  .summary-grid{gap:9px;margin-bottom:12px}
+  .summary-card{min-height:101px;padding:12px}
+  .stat-top{font-size:10px}
+  .stat-value{font-size:22px}
+  .stat-note{font-size:10px}
+  .dashboard-grid{gap:11px}
+  .panel{padding:15px}
+  .panel-head h3{font-size:14px}
+  .text-link{font-size:10px}
+  .expense-table th,.expense-table td{font-size:9px}
+  .entry-dialog .eyebrow{display:none}
+}
+
+.day-card small,.filter-tabs button,.date-column,.agreement-meta,.signed-row span:last-child,.member-balance-row small,.inventory-card-foot small{color:#5b6d5e}
+.day-card small{font-size:9px}
+.filter-tabs button{font-size:10px}
+.expense-table th{font-size:9.5px}
+.expense-table td{font-size:10px}
+
+.status{appearance:none;border:0;outline:none;box-shadow:none;border-radius:8px;font-weight:600;cursor:pointer}
+.status:not(.pending){background:#d7ecd9;color:#286d3e}
+.status.pending{background:#f2dfd1;color:#9d512f}
+.status:hover:not(.pending){background:#c9e5ce}
+.status.pending:hover{background:#edd2bf}
+.status:focus-visible{outline:2px solid #51865c;outline-offset:2px}
