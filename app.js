@@ -40,6 +40,7 @@ let currentPage = "home";
 let activeFilter = "全部";
 let toastTimer;
 let selectedRecord = null;
+let storageUnavailable = false;
 
 function loadState() {
   try {
@@ -54,7 +55,10 @@ function loadState() {
     return structuredClone(seed);
   }
 }
-function save() { localStorage.setItem("hepai-state-v1", JSON.stringify(state)); }
+function save() {
+  try { localStorage.setItem("hepai-state-v1", JSON.stringify(state)); }
+  catch { storageUnavailable = true; }
+}
 function money(value) {
   const number = Number(value) || 0;
   return number.toLocaleString("zh-CN", { minimumFractionDigits: number % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -240,7 +244,6 @@ function bindPageActions() {
       };
     }
   });
-  document.querySelectorAll("[data-action]").forEach(element => element.onclick = () => handleAction(element.dataset.action));
   document.querySelectorAll("[data-filter]").forEach(element => element.onclick = () => { activeFilter = element.dataset.filter; render(); });
   document.querySelectorAll("[data-toggle-settle]").forEach(element => element.onclick = () => {
     const expense = state.expenses.find(item => item.id === Number(element.dataset.toggleSettle));
@@ -255,7 +258,7 @@ function bindPageActions() {
   document.querySelectorAll("[data-qty]").forEach(element => element.onclick = () => {
     const item = state.items.find(entry => entry.id === Number(element.dataset.qty));
     if (!item) return;
-    item.qty = Math.max(0, item.qty + Number(element.dataset.step)); save(); render();
+    item.qty = Math.max(0, item.qty + Number(element.dataset.step)); save(); render(); notify(`${item.name}库存已更新`);
   });
   document.querySelectorAll("[data-menu-type]").forEach(element => element.onclick = () => openRecordMenu(element.dataset.menuType, Number(element.dataset.menuId)));
   document.querySelectorAll("[data-confirm-rule]").forEach(element => element.onclick = () => {
@@ -279,8 +282,8 @@ function handleAction(action) {
   if (action === "invite") inviteRoommates();
   if (action === "rotate") {
     if (!state.chores.length) return notify("还没有值日任务可以轮换");
-    state.chores = state.chores.map(chore => ({ ...chore, person: (chore.person + 1) % PEOPLE.length }));
-    save(); render(); notify("所有值日任务已轮换给下一位室友");
+    state.chores = state.chores.map(chore => ({ ...chore, person: (Number(chore.person) + 1) % PEOPLE.length }));
+    save(); render(); notify(`已轮换 ${state.chores.length} 项任务，负责人都顺延一位`);
   }
   if (action === "mark-bought") {
     const low = state.items.filter(item => item.qty <= item.threshold);
@@ -418,7 +421,7 @@ function saveEntry(event) {
 }
 function notify(message) {
   const element = document.querySelector("#toast");
-  element.textContent = message;
+  element.textContent = storageUnavailable ? `${message} · 刷新后数据不会保留` : message;
   element.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => element.classList.remove("show"), 2400);
@@ -433,6 +436,10 @@ function openNotifications() {
 }
 
 document.querySelectorAll(".nav-item").forEach(item => { item.onclick = () => navigate(item.dataset.page); });
+document.querySelector("#pageContent").addEventListener("click", event => {
+  const action = event.target.closest("[data-action]");
+  if (action) handleAction(action.dataset.action);
+});
 document.querySelector(".brand").onclick = event => { event.preventDefault(); navigate("home"); };
 const homeSwitcher = document.querySelector(".home-switcher");
 homeSwitcher.onclick = () => notify("当前空间：春日里 · 3 栋 · 3 位室友");
