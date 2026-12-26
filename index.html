@@ -48,6 +48,7 @@
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.7 19h18.6zM12 9v4M12 16.5v.1"/></symbol>
     <symbol id="i-plug" viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
     <symbol id="i-home-heart" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/><path d="M12 10.5c-2-2.4-4.3.2 0 3 4.3-2.8 2-5.4 0-3Z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
   </svg>
   <div class="app-shell">
     <aside class="sidebar">
@@ -56,7 +57,7 @@
         <span class="brand-copy"><strong>合拍</strong><small>ROOMMATE CLUB</small></span>
       </a>
 
-      <div class="home-switcher">
+      <div class="home-switcher" role="button" tabindex="0" aria-label="当前空间：春日里 3 栋">
         <span class="home-avatar"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home" /></svg></span><span class="home-meta"><b>春日里 · 3 栋</b><small>3 位室友 · 住在一起第 86 天</small></span><span class="chevron"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-down" /></svg></span>
       </div>
 
@@ -83,10 +84,20 @@
 
   <dialog id="entryDialog" class="entry-dialog">
     <form id="entryForm" method="dialog">
-      <div class="dialog-head"><div><span class="eyebrow" id="dialogEyebrow">新记录</span><h2 id="dialogTitle">记一笔费用</h2></div><button class="close-dialog" value="cancel" aria-label="关闭"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close" /></svg></button></div>
+      <div class="dialog-head"><div><span class="eyebrow" id="dialogEyebrow">新记录</span><h2 id="dialogTitle">记一笔费用</h2></div><button type="button" class="close-dialog" id="closeEntry" aria-label="关闭"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close" /></svg></button></div>
       <div id="dialogFields" class="dialog-fields"></div>
       <div class="dialog-actions"><button type="button" class="button button-quiet" id="cancelDialog">取消</button><button type="submit" class="button button-primary" id="saveEntry">保存记录 <span><svg class="line-icon button-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></span></button></div>
     </form>
+  </dialog>
+  <dialog id="settlementDialog" class="entry-dialog">
+    <div class="dialog-head"><div><span class="eyebrow">MONTHLY SETTLEMENT</span><h2>本月结算</h2></div><button class="close-dialog" id="closeSettlement" aria-label="关闭"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close" /></svg></button></div>
+    <div id="settlementContent" class="settlement-content"></div>
+    <div class="dialog-actions"><button type="button" class="button button-quiet" id="cancelSettlement">稍后处理</button><button type="button" class="button button-primary" id="settleAll">全部结清</button></div>
+  </dialog>
+  <dialog id="recordMenu" class="record-menu">
+    <div class="dialog-head"><div><span class="eyebrow">MANAGE RECORD</span><h2 id="recordMenuTitle">管理记录</h2></div><button class="close-dialog" id="closeRecordMenu" aria-label="关闭"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close" /></svg></button></div>
+    <button type="button" class="record-action" id="editSelected">编辑记录 <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></button>
+    <button type="button" class="record-action record-delete" id="deleteSelected">删除记录 <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close" /></svg></button>
   </dialog>
   <div id="toast" class="toast" role="status"></div>
   <script src="app.js"></script>

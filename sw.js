@@ -1,4 +1,4 @@
-const CACHE_NAME = "hepai-shell-v3";
+const CACHE_NAME = "hepai-shell-v7";
 const APP_FILES = [
   "./",
   "./index.html",
